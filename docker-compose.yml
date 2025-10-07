@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    platform: linux/amd64
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./models/faster-whisper-medium.en:/models/faster-whisper-medium.en
+    environment:
+      - ASR_MODEL=medium.en
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
